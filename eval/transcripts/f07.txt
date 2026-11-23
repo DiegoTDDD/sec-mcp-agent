@@ -1,8 +1,10 @@
 Q: How does Coca-Cola describe its operating segments?
 
-Coca-Cola describes its operating segments in the 10-K filing of February 20, 2026, which includes geographic operating segments such as EMEA, Africa, and Europe. The filing details the growth in unit case volume for these segments, with specific mentions of Trademark Coca-Cola, sparkling flavors, water, sports, coffee and tea, and energy drinks. For example, in the EMEA operating unit, there was a 7% growth in unit case volume, and in the Africa operating unit, there was a 3% growth. The filing also notes that the Europe operating unit had a 1% decline in unit case volume, which was partially offset by growth in energy drinks.
+Coca-Cola Co (KO) describes its operating segments primarily based on geographic responsibility, which is consistent with the way management runs the business. The operating segments are generally subdivided into smaller geographic regions, which are reporting units. The Bottling Investments operating segment includes all of its consolidated bottling operations, regardless of geographic location. Generally, each consolidated bottling operation within the Bottling Investments operating segment is its own reporting unit. Goodwill is assigned to the reporting unit or units that benefit from the synergies arising from each business combination.
 
-[1] Coca Cola Co (KO) 10-K 2026-02-20, mda, KO-2026-02-20-mda-053
-    "Unit case volume in EMEA increased 3%, which included 2% growth in Trademark Coca-Cola, 3% growth in sparkling flavors, 2% growth in water, sports, coffee and tea as well as growth in energy drinks, partially offset by a 4% decline in juice, value-added dairy and plant-based beverages. The operating segment reported growth in unit case volume of 7% in the Eurasia and Middle East operating unit, growth of 3% in the Africa operating unit and growth in energy drinks, partially offset by a decline of 1% in the Europe operating unit."
+[1] Coca Cola Co (KO) 10-K 2026-02-20, mda, KO-2026-02-20-mda-024
+    "Our operating segments are primarily based on geographic responsibility, which is consistent with the way management runs our business. Our geographic operating segments are generally subdivided into smaller geographic regions, which are reporting units."
+[2] Coca Cola Co (KO) 10-K 2026-02-20, mda, KO-2026-02-20-mda-048
+    "In January, February and December 2024, as well as May 2025, the Company refranchised our bottling operations in certain territories in India, and in February 2024, the Company refranchised our bottling operations in Bangladesh and the Philippines. The impact of each of these refranchisings has been included as a structural change in our analysis of net operating revenues on a consolidated basis as well as for the Bottling Investments and Asia Pacific operating segments."
 
-grounded=True | tools: search_filings | qwen2.5:3b, 4 LLM calls, 101.3s
+grounded=True | tools: search_filings | qwen2.5:3b, 4 LLM calls, 108.0s

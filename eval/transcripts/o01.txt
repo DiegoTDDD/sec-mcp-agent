@@ -1,6 +1,6 @@
 Q: What does Toyota list as the main risk factors in its latest 10-K?
 
-Toyota does not list any risk factors in its latest 10-K filing as the filings available do not cover this company.
+Toyota is not in the index. Therefore, there are no filings available to list the main risk factors that Toyota has mentioned in its latest 10-K.
 
 
-grounded=False | tools: search_filings (error) | qwen2.5:3b, 3 LLM calls, 17.1s
+grounded=False | tools: search_filings (error) | qwen2.5:3b, 3 LLM calls, 17.8s
