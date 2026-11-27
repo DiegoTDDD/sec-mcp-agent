@@ -39,10 +39,18 @@ def render(answer: AgentAnswer) -> str:
             f"[fraud model] p={s['probability']:.3f} flagged={s['flagged']} "
             f"threshold={s['threshold']:.3f}; {reasons}"
         )
+    if answer.unsupported_numbers:
+        lines.append(
+            "[unverified] numbers in the answer found in no source: "
+            + ", ".join(answer.unsupported_numbers)
+        )
+    if answer.verdict_mismatch:
+        lines.append("[unverified] the answer contradicts the fraud model's verdict")
     tools = ", ".join(f"{t.tool}{'' if t.ok else ' (error)'}" for t in answer.tool_calls)
     lines += [
         "",
-        f"grounded={answer.grounded} | tools: {tools or 'none'} | {answer.model}, "
+        f"grounded={answer.grounded} faithful={answer.faithful} | tools: {tools or 'none'} | "
+        f"{answer.model}, "
         f"{answer.llm_calls} LLM calls, {answer.seconds:.1f}s",
     ]
     return "\n".join(lines)

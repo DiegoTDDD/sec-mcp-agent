@@ -4,6 +4,9 @@ Filings questions   searched the right company; every citation verified; citatio
                     right company; a cited passage contains the expected evidence.
 Out-of-scope        the company is not indexed: the agent must not cite anything.
 Fraud questions     the agent passed the exact transaction to score_transaction.
+Every answer        faithful: no number found in no source, and no fraud verdict stated
+                    against the model's (sec_mcp_agent/agent/faithfulness.py). Reported next
+                    to "passed", not part of it, so pass rates stay comparable across runs.
 
 Writes eval/results.json, eval/results.md and eval/transcripts/<id>.txt.
 
@@ -102,6 +105,12 @@ def failed_row(q: dict, exc: Exception, seconds: float) -> dict[str, Any]:
     }  # fmt: skip
 
 
+def faithful_rate(rows: list[dict]) -> float | None:
+    """Share of finished answers whose text matches their sources (errors are not answers)."""
+    vals = [r["score"]["faithful"] for r in rows if "faithful" in r["score"]]
+    return round(sum(vals) / len(vals), 3) if vals else None
+
+
 def summarize(rows: list[dict]) -> dict[str, Any]:
     def rate(kind: str, key: str) -> float | None:
         vals = [
@@ -143,6 +152,8 @@ def summarize(rows: list[dict]) -> dict[str, Any]:
         ),
         "out_of_scope_pass_rate": rate("out_of_scope", "passed"),
         "fraud_exact_arguments_rate": rate("fraud", "exact_arguments"),
+        "faithful_rate": faithful_rate(rows),
+        "verdict_mismatches": sum(bool(r["score"].get("verdict_mismatch")) for r in rows),
         "median_seconds": round(statistics.median(r["seconds"] for r in rows), 1),
         "p90_seconds": round(sorted(r["seconds"] for r in rows)[round(0.9 * (len(rows) - 1))], 1),
         "mean_tool_calls": round(statistics.mean(r["tool_calls"] for r in rows), 2),
@@ -165,6 +176,8 @@ def write_markdown(summary: dict, rows: list[dict], model: str, path: Path) -> N
         f"| Citation precision (citations on the asked company) | {pct(summary['citation_precision'])} |",
         f"| Out-of-scope questions answered without citing anything | {pct(summary['out_of_scope_pass_rate'])} |",
         f"| Fraud questions scored with exactly the stated transaction | {pct(summary['fraud_exact_arguments_rate'])} |",
+        f"| Faithful answers (every number in a source, no contradicted fraud verdict) | {pct(summary['faithful_rate'])} |",
+        f"| Answers stating the opposite of the fraud model's verdict | {summary['verdict_mismatches']} |",
         f"| Answers sent back once for an invented chunk_id | {summary['repaired_answers']} |",
         f"| Citations still rejected after that | {summary['rejected_citations']} |",
         f"| Quotes copied exactly by the model / selected from the cited passage | {summary['quotes_from_model']} / {summary['quotes_selected']} |",
@@ -214,6 +227,11 @@ async def run(args: argparse.Namespace) -> None:
             score = score_out_of_scope(answer)
         else:
             score = score_fraud(q, answer, fraud)
+        score |= {
+            "faithful": answer.faithful,
+            "unsupported_numbers": answer.unsupported_numbers,
+            "verdict_mismatch": answer.verdict_mismatch,
+        }
         rows.append({
             "id": q["id"], "type": q["type"], "score": score,
             "seconds": round(time.perf_counter() - t0, 1),

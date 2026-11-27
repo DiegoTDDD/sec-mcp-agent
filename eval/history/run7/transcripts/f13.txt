@@ -1,0 +1,16 @@
+Q: What does UnitedHealth Group say about medical cost trends?
+
+UnitedHealth Group Inc. discusses medical cost trends in their 10-K filings, mentioning that they are significant factors used in developing their medical costs payable estimates for the most recent two months. These factors include but are not limited to pharmacy utilization trends, inpatient hospital authorization data, and seasonal and other incidence data from the National Centers for Disease Control. They also consider macroeconomic variables such as GDP growth, employment, and disposable income. The company notes that the medical cost trend can vary from their estimates due to various factors, including their ability and practices to manage medical and pharmaceutical costs, changes in level and mix of services utilized, mix of benefits offered, including the impact of co-pays and deductibles, changes in medical practices, and catastrophes, epidemics, and pandemics. Additionally, the Inflation Reduction Act (IRA) has altered the Medicare Part D model and benefits, shifting more risk to plans, which results in both increased premiums and medical costs.
+
+[1] Unitedhealth Group Inc (UNH) 10-K 2026-03-02, mda, UNH-2026-03-02-mda-044
+    "Medical cost PMPM trend factors are significant factors we use in developing our medical costs payable estimates for the most recent two months."
+[2] Unitedhealth Group Inc (UNH) 10-K 2026-03-02, mda, UNH-2026-03-02-mda-041
+    "In developing our medical costs payable estimates, we apply different estimation methods depending on the month for which incurred claims are being estimated."
+[3] Unitedhealth Group Inc (UNH) 10-K 2026-03-02, mda, UNH-2026-03-02-mda-011
+    "Our medical cost trends primarily relate to changes in unit costs, care activity and prescription drug costs."
+[4] Unitedhealth Group Inc (UNH) 10-K 2026-03-02, mda, UNH-2026-03-02-mda-007
+    "Pricing Trends. To price our health care benefits, products and services, we start with our view of expected future costs, including medical care patterns, the mix and health status of people served, inflation and labor market dynamics."
+[5] Unitedhealth Group Inc (UNH) 10-K 2026-03-02, mda, UNH-2026-03-02-mda-020
+    "Medical costs increased primarily due to the IRA-driven impacts on Medicare Part D plans, elevated medical cost trend and growth in people served through Medicare Advantage and those with higher acuity needs."
+
+grounded=True | tools: search_filings | qwen2.5:3b, 3 LLM calls, 115.2s

@@ -1,0 +1,16 @@
+Q: What does NVIDIA report about US export controls and their effect on its sales?
+
+NVIDIA reports that the increasing use of economic sanctions and export controls has impacted and may in the future impact demand for their products or services, negatively impacting their business and financial results. These controls have led to excess inventory or caused supply charges, disrupted their supply and distribution chain, and have a disproportionate impact on NVIDIA, creating a competitive disadvantage. Additionally, export controls have encouraged customers outside China and other impacted regions to 
+
+[1] Nvidia Corp (NVDA) 10-K 2026-02-25, risk_factors, NVDA-2026-02-25-risk_factors-082
+    "Increasing use of economic sanctions and export controls has impacted and may in the future impact demand for our products or services, negatively impacting our business and financial results."
+[2] Nvidia Corp (NVDA) 10-K 2026-02-25, risk_factors, NVDA-2026-02-25-risk_factors-094
+    "Export controls restricting our ability to sell data center GPUs may also negatively impact demand for our networking products used in servers containing our GPUs."
+[3] Nvidia Corp (NVDA) 10-K 2026-02-25, risk_factors, NVDA-2026-02-25-risk_factors-096
+    "As a result, export controls have in the past and may in the future negatively impact demand for our products and services not only in China, but also in other markets, such as Europe, Latin America, and Southeast Asia."
+[4] Nvidia Corp (NVDA) 10-K 2026-02-25, risk_factors, NVDA-2026-02-25-risk_factors-095
+    "Export controls have already encouraged and may in the future encourage overseas governments to request that our customers purchase from our competitors rather than NVIDIA or other U.S. firms, harming our business, market position, and financial results."
+[5] Nvidia Corp (NVDA) 10-K 2026-02-25, risk_factors, NVDA-2026-02-25-risk_factors-080
+    "Export controls and other restrictions targeting GPUs and semiconductors associated with AI, which have been imposed and are likely to be more restrictive, would further limit our ability to export our technology, products, or services, creating a competitive disadvantage for us and negatively impacting our business"
+
+grounded=True | tools: search_filings | qwen2.5:3b, 4 LLM calls, 106.4s

@@ -22,6 +22,7 @@ from typing import Any
 from mcp.client import Client
 from pydantic import ValidationError
 
+from sec_mcp_agent.agent import faithfulness
 from sec_mcp_agent.agent.llm import ChatModel, ChatReply, Message
 from sec_mcp_agent.agent.schema import (
     AgentAnswer,
@@ -149,6 +150,8 @@ class Agent:
 
         used_filings = any(r.tool in {"search_filings", "get_chunk"} for r in run.records)
         grounded = not rejected and (bool(citations) or not used_filings)
+        cited = [run.passages[c.chunk_id]["text"] for c in citations if c.chunk_id in run.passages]
+        faith = faithfulness.check(draft.answer, question, cited, run.fraud_scores)
         return AgentAnswer(
             question=question,
             answer=draft.answer,
@@ -157,6 +160,9 @@ class Agent:
             fraud_scores=run.fraud_scores,
             grounded=grounded,
             repaired=repaired,
+            unsupported_numbers=faith.unsupported_numbers,
+            verdict_mismatch=faith.verdict_mismatch,
+            faithful=faith.faithful,
             tool_calls=run.records,
             model=self.llm.name,
             llm_calls=run.llm_calls,

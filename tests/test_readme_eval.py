@@ -50,3 +50,13 @@ def test_missing_markers_fail(repo):
     (repo / "README.md").write_text("# Title\n", encoding="utf-8")
     with pytest.raises(SystemExit):
         readme_eval.main(["1", "--commit", "abc"], root=repo)
+
+
+def test_runs_that_measured_faithfulness_show_it(repo):
+    data = results()
+    data["summary"]["faithful_rate"] = 0.909
+    for i, r in enumerate(data["rows"]):
+        data["rows"][i] = {**r, "score": {"faithful": i not in (3, 17)}}
+    (repo / "eval" / "results.json").write_text(json.dumps(data), encoding="utf-8")
+    readme_eval.main(["1", "--commit", "abc"], root=repo)
+    assert "against the model's) | 20 of 22 |" in (repo / "README.md").read_text(encoding="utf-8")

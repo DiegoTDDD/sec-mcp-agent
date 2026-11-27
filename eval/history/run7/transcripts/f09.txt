@@ -1,0 +1,12 @@
+Q: Who does Netflix say it competes with for members' entertainment time?
+
+Netflix Inc (NFLX) says in its filings that it competes with other entertainment video providers, such as linear television, streaming entertainment providers (including those that provide pirated content), video gaming providers, open content platform providers, which provide access to user-generated and professionally produced content, as well as more broadly against other sources of entertainment, such as social media, that our members could choose in their moments of free time.
+
+[1] Netflix Inc (NFLX) 10-K 2026-01-23, risk_factors, NFLX-2026-01-23-risk_factors-002
+    "Competitors include other entertainment video providers, such as linear television, streaming entertainment providers (including those that provide pirated content), video gaming providers, open content platform providers, which provide access to user-generated and professionally produced content, as well as more broadly against other sources of entertainment, such as social media, that our members could choose in their moments of free time."
+[2] Netflix Inc (NFLX) 10-K 2026-01-23, risk_factors, NFLX-2026-01-23-risk_factors-075
+    "•announcements of developments affecting our business, including mergers and acquisitions, such as the WBD transaction, systems or expansion plans by us or others;"
+[3] Netflix Inc (NFLX) 10-K 2026-01-23, risk_factors, NFLX-2026-01-23-risk_factors-007
+    "The market for entertainment video is intensely competitive and subject to rapid change. Through new and existing distribution channels, consumers have increasing options to access entertainment video."
+
+grounded=True | tools: search_filings | qwen2.5:3b, 3 LLM calls, 73.1s

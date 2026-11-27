@@ -25,6 +25,18 @@ def count(rows: list[dict], kind: str, rate: float | None) -> str:
     return f"{round(rate * n)} of {n}"
 
 
+def faithful_rows(s: dict, rows: list[dict]) -> list[str]:
+    """The faithfulness rows, for runs that measured it (from run 8 on)."""
+    if s.get("faithful_rate") is None:
+        return []
+    done = sum("faithful" in r["score"] for r in rows)
+    ok = sum(bool(r["score"].get("faithful")) for r in rows)
+    return [
+        "| Faithful answers (every number in the answer is in a source; no fraud verdict stated "
+        f"against the model's) | {ok} of {done} |",
+    ]
+
+
 def render(results: dict, run_id: str, commit: str, date: str) -> str:
     s, rows = results["summary"], results["rows"]
     filings = count(rows, "filings", s["filings_pass_rate"])
@@ -50,6 +62,7 @@ def render(results: dict, run_id: str, commit: str, date: str) -> str:
             f"{count(rows, 'fraud', s['fraud_exact_arguments_rate'])} |",
             "| Quotes copied exactly by the model / selected by the verifier from the cited "
             f"passage | {s['quotes_from_model']} / {s['quotes_selected']} |",
+            *faithful_rows(s, rows),
             f"| Did not finish (model timeout or error) | {s['errors']} |",
             f"| Median / p90 latency per question | {s['median_seconds']:.0f} s / "
             f"{s['p90_seconds']:.0f} s |",

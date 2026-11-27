@@ -39,6 +39,10 @@ JSON answer (schema-constrained) ──► citation verifier ──► AgentAnsw
 - **Citation verifier**: a citation counts only if its passage was actually retrieved in this
   run and the quote is in it word for word; otherwise the model gets one repair round, and what
   still fails is reported, never passed through.
+- **Faithfulness check**: the answer's text is checked too, with code: every number must appear
+  in the question, a cited passage or the fraud model's output, and an answer about a scored
+  purchase must not state the opposite of the model's verdict. Answers that fail are marked
+  `[unverified]` (ADR 0006).
 - **Fraud tool parity**: the model is trained by the fraud project's own code at a pinned
   commit, and a check rebuilds 2,000 training rows as tool calls: features match to 2e-13 and
   probabilities to 5e-7. It caught a sub-second mismatch in the tool's first version (ADR 0003).
@@ -80,7 +84,7 @@ came from reading the transcripts or traces, not from changing the questions.
 | [4](eval/history/run4/results.md) | 11 / 22 | The whole answer object written as a string inside `answer` (8 failures); searching other companies after "not in the index" | Unwrap nested JSON; stop on unknown companies ([4067bf7](https://github.com/DiegoTDDD/sec-mcp-agent/commit/4067bf7)) |
 | [5](eval/history/run5/results.md) | 15 / 22 | Nested JSON that does not even parse (mixed quotes, cut-off strings) | Salvage chunk ids and answer text ([80086e0](https://github.com/DiegoTDDD/sec-mcp-agent/commit/80086e0)) |
 | [6](eval/history/run6/results.md) | 17 / 22 | A wrong ticker for a company the query named, found in [llm-evals-observability](https://github.com/DiegoTDDD/llm-evals-observability)'s traces (R7) | Correct the ticker from the company the query names ([e0bd06e](https://github.com/DiegoTDDD/sec-mcp-agent/commit/e0bd06e)) |
-| **7** ([45235309396](https://github.com/DiegoTDDD/sec-mcp-agent/actions/runs/45235309396)) | **18 / 22** | Latest code; the weekly run reruns it and refreshes the table above | |
+| [7](eval/history/run7/results.md) ([45235309396](https://github.com/DiegoTDDD/sec-mcp-agent/actions/runs/45235309396)) | 18 / 22 | Passing questions are not checked for what the answer's text says: run 6's t04 said the model "flags" a purchase it had not flagged | A faithfulness check on every answer's numbers and fraud verdict ([ADR 0006](docs/adr/0006-check-the-answer-text-against-its-sources.md)); from run 8 on, the table above reports it |
 <!-- EVAL:END -->
 
 ## Use it
@@ -105,11 +109,11 @@ attached to a chat, and `risk_review` shows up as a prompt.
 
 ## Tests
 
-`pytest -q -p anyio`: 64 tests. Every tool goes through a real MCP client (listing, schemas,
+`pytest -q -p anyio`: 71 tests. Every tool goes through a real MCP client (listing, schemas,
 structured results, validation errors); fraud features follow the training definitions
 (window edges, second truncation, unknown inputs); the agent loop runs with a scripted model
 through tool errors, unknown tools, the step limit, invalid JSON and fabricated or repaired
-citations. CI also starts both servers over stdio.
+citations; the faithfulness check runs on run 6's and run 7's real t04 answers. CI also starts both servers over stdio.
 
 ## Design decisions
 
@@ -118,6 +122,7 @@ citations. CI also starts both servers over stdio.
 - [ADR 0003](docs/adr/0003-fraud-tool-reuses-the-training-features.md): the fraud tool reproduces the training features, proven by a parity check.
 - [ADR 0004](docs/adr/0004-verify-citations.md): verify every citation against retrieved passages.
 - [ADR 0005](docs/adr/0005-local-model-with-ollama.md): a local model through Ollama behind a one-method interface.
+- [ADR 0006](docs/adr/0006-check-the-answer-text-against-its-sources.md): check the answer's numbers and fraud verdict against its sources, with code.
 
 ## Limits
 
@@ -128,11 +133,10 @@ citations. CI also starts both servers over stdio.
   eval reports them.
 - The fraud model is only as good as its training: it under-flags impossible travel when a
   card has no recent history, and the tool reports that honestly with its reasons.
-- The eval checks the fraud tool's arguments, not the wording of the answer: in run 6 one answer
-  says the model "flags" a purchase it did not flag (t04), and on fraud questions the model
-  sometimes lists feature names as citations, which the verifier rejects (`grounded: false`).
-  Checking that the answer text matches the tool result is the job of an answer-faithfulness
-  metric, planned in llm-evals-observability.
+- The faithfulness check is lexical: it proves each number exists in a source and catches a
+  contradicted fraud verdict, but a sentence can still attach a right number to the wrong
+  subject, and on fraud questions the model sometimes lists feature names as citations, which
+  the verifier rejects (`grounded: false`).
 
 ## Stack
 

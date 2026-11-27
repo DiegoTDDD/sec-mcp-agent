@@ -68,6 +68,19 @@ class AgentAnswer(BaseModel):
     repaired: bool = Field(
         default=False, description="The verifier sent citations back once for correction"
     )
+    unsupported_numbers: list[str] = Field(
+        default_factory=list,
+        description="Numbers in the answer found in no source: the question, the cited passages "
+        "or the fraud model's output",
+    )
+    verdict_mismatch: bool = Field(
+        default=False,
+        description="The answer states the opposite of the fraud model's verdict",
+    )
+    faithful: bool = Field(
+        default=True,
+        description="No unsupported number and no contradicted verdict (agent/faithfulness.py)",
+    )
     tool_calls: list[ToolCallRecord]
     model: str
     llm_calls: int
