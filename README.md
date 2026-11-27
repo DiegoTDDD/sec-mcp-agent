@@ -48,27 +48,29 @@ JSON answer (schema-constrained) ──► citation verifier ──► AgentAnsw
 <!-- EVAL:START -->
 ![Demo: the agent answers from 10-K filings with verified citations](docs/demo.gif)
 
-The demo is drawn from two answers recorded in the final evaluation run, not staged
+The demo is drawn from two answers recorded in eval run 6
+([44542469896](https://github.com/DiegoTDDD/sec-mcp-agent/actions/runs/44542469896)), not staged
 ([`scripts/render_demo.py`](scripts/render_demo.py); [MP4](docs/demo.mp4)).
 
-Eval run [44542469896](https://github.com/DiegoTDDD/sec-mcp-agent/actions/runs/44542469896):
-qwen2.5:3b through Ollama on a CPU-only GitHub runner, temperature 0, 22 questions
-([`eval/results.md`](eval/results.md), one transcript per question).
+<!-- LATEST:START -->
+Latest eval run [45235309396](https://github.com/DiegoTDDD/sec-mcp-agent/actions/runs/45235309396) (2026-11-23, commit [e0bd06e](https://github.com/DiegoTDDD/sec-mcp-agent/commit/e0bd06eb5040528f328dd61e42ac655439ac73fb)): qwen2.5:3b through Ollama on a CPU-only GitHub runner, temperature 0, 22 questions ([`eval/results.md`](eval/results.md), one transcript per question). The weekly eval run writes this table ([`scripts/readme_eval.py`](scripts/readme_eval.py)).
 
 | Metric | Value |
 | --- | --- |
-| **Questions passed** | **17 of 22** |
-| Filings questions passed (right company, every citation verified, expected evidence cited) | 12 of 16 (75%) |
+| **Questions passed** | **18 of 22** |
+| Filings questions passed (right company, every citation verified, expected evidence cited) | 13 of 16 (81%) |
 | Citation precision (citations on the company asked about) | 100% |
 | Out-of-scope companies answered without citing anything | 2 of 2 |
 | Fraud questions scored with exactly the stated transaction | 3 of 4 |
-| Quotes copied exactly by the model / selected by the verifier from the cited passage | 15 / 16 |
-| Median / p90 latency per question | 97 s / 144 s |
+| Quotes copied exactly by the model / selected by the verifier from the cited passage | 37 / 10 |
+| Did not finish (model timeout or error) | 0 |
+| Median / p90 latency per question | 102 s / 233 s |
+<!-- LATEST:END -->
 
-### Six runs: what each one exposed
+### Every run: what each one exposed
 
 Every run's results and transcripts are kept in [`eval/history/`](eval/history/). Each fix
-came from reading the transcripts, not from changing the questions.
+came from reading the transcripts or traces, not from changing the questions.
 
 | Run | Passed | What the transcripts showed | Fix |
 | --- | --- | --- | --- |
@@ -77,7 +79,8 @@ came from reading the transcripts, not from changing the questions.
 | [3](eval/history/run3/results.md) | 11 / 22 | Right passages, but the model could not copy a sentence exactly and dropped citations when asked to fix them; searches without a ticker drifted to other companies | Citations anchored on the passage id, quote selected from the passage when inexact; company detected in the query ([7b7cbc4](https://github.com/DiegoTDDD/sec-mcp-agent/commit/7b7cbc4)) |
 | [4](eval/history/run4/results.md) | 11 / 22 | The whole answer object written as a string inside `answer` (8 failures); searching other companies after "not in the index" | Unwrap nested JSON; stop on unknown companies ([4067bf7](https://github.com/DiegoTDDD/sec-mcp-agent/commit/4067bf7)) |
 | [5](eval/history/run5/results.md) | 15 / 22 | Nested JSON that does not even parse (mixed quotes, cut-off strings) | Salvage chunk ids and answer text ([80086e0](https://github.com/DiegoTDDD/sec-mcp-agent/commit/80086e0)) |
-| **6** | **17 / 22** | | |
+| [6](eval/history/run6/results.md) | 17 / 22 | A wrong ticker for a company the query named, found in [llm-evals-observability](https://github.com/DiegoTDDD/llm-evals-observability)'s traces (R7) | Correct the ticker from the company the query names ([e0bd06e](https://github.com/DiegoTDDD/sec-mcp-agent/commit/e0bd06e)) |
+| **7** ([45235309396](https://github.com/DiegoTDDD/sec-mcp-agent/actions/runs/45235309396)) | **18 / 22** | Latest code; the weekly run reruns it and refreshes the table above | |
 <!-- EVAL:END -->
 
 ## Use it
@@ -102,7 +105,7 @@ attached to a chat, and `risk_review` shows up as a prompt.
 
 ## Tests
 
-`pytest -q -p anyio`: 62 tests. Every tool goes through a real MCP client (listing, schemas,
+`pytest -q -p anyio`: 64 tests. Every tool goes through a real MCP client (listing, schemas,
 structured results, validation errors); fraud features follow the training definitions
 (window edges, second truncation, unknown inputs); the agent loop runs with a scripted model
 through tool errors, unknown tools, the step limit, invalid JSON and fabricated or repaired
