@@ -13,4 +13,4 @@ NVIDIA reports that the increasing use of economic sanctions and export controls
 [5] Nvidia Corp (NVDA) 10-K 2026-02-25, risk_factors, NVDA-2026-02-25-risk_factors-080
     "Export controls and other restrictions targeting GPUs and semiconductors associated with AI, which have been imposed and are likely to be more restrictive, would further limit our ability to export our technology, products, or services, creating a competitive disadvantage for us and negatively impacting our business"
 
-grounded=True | tools: search_filings | qwen2.5:3b, 4 LLM calls, 106.4s
+grounded=True faithful=True | tools: search_filings | qwen2.5:3b, 3 LLM calls, 144.9s

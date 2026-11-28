@@ -1,14 +1,16 @@
 Q: What does Chevron say about the volatility of crude oil prices?
 
-Chevron evaluates the risk of changing commodity prices as a core part of its business planning process. Extended periods of low prices or demand for crude oil, natural gas, and natural gas liquids have had, and in the future can have, a material adverse impact on the company’s results of operations, financial condition and liquidity. The scope of Chevron’s business will decline if the company does not successfully develop resources. The company is in an extractive business; therefore, if it is not successful in replacing the crude oil and natural gas it produces with good prospects for future organic opportunities or through acquisitions, exploration or technology, the company’s business will decline.
+Chevron says in its filings that it is exposed to the effects of changing commodity prices, particularly the volatility of crude oil prices. The company evaluates the risk of changing commodity prices as a core part of its business planning process. An investment in the company carries significant exposure to fluctuations in global prices of crude oil, natural gas, and natural gas liquids.
 
 [1] Chevron Corp (CVX) 10-K 2026-02-24, risk_factors, CVX-2026-02-24-risk_factors-001
     "Chevron is exposed to the effects of changing commodity prices Chevron is primarily in a commodities business that has a history of price volatility."
 [2] Chevron Corp (CVX) 10-K 2026-02-24, risk_factors, CVX-2026-02-24-risk_factors-002
-    "Chevron evaluates the risk of changing commodity prices as a core part of its business planning process."
-[3] Chevron Corp (CVX) 10-K 2026-02-24, risk_factors, CVX-2026-02-24-risk_factors-003
-    "Extended periods of low prices or demand for crude oil, natural gas, and natural gas liquids have had, and in the future can have, a material adverse impact on the company’s results of operations, financial condition and liquidity."
+    "An investment in the company carries significant exposure to fluctuations in global prices of crude oil, natural gas, and natural gas liquids."
+[3] Chevron Corp (CVX) 10-K 2026-02-24, risk_factors, CVX-2026-02-24-risk_factors-025
+    "GHG emissions that may be directly regulated through such efforts include, among others, those associated with the company’s exploration and production of hydrocarbons; power generation; the conversion of crude oil, natural gas and biofeedstocks into refined hydrocarbon products; the processing, liquefaction, and regasification of natural gas; the transportation of crude oil, natural gas, and other products; and customers’ and consumers’ use of the company’s hydrocarbon products."
 [4] Chevron Corp (CVX) 10-K 2026-02-24, risk_factors, CVX-2026-02-24-risk_factors-005
     "The scope of Chevron’s business will decline if the company does not successfully develop resources The company is in an extractive business; therefore, if it is not successful in replacing the crude oil and natural gas it produces with good prospects for future organic opportunities or through acquisitions, exploration or technology, the company’s business will decline."
+[5] Chevron Corp (CVX) 10-K 2026-02-24, risk_factors, CVX-2026-02-24-risk_factors-003
+    "Extended periods of low prices or demand for crude oil, natural gas, and natural gas liquids have had, and in the future can have, a material adverse impact on the company’s results of operations, financial condition and liquidity."
 
-grounded=True | tools: search_filings | qwen2.5:3b, 4 LLM calls, 102.3s
+grounded=True faithful=True | tools: search_filings | qwen2.5:3b, 5 LLM calls, 199.7s

@@ -1,10 +1,6 @@
 Q: How many associates does Walmart employ?
 
-41
+Walmart employs over 1 million associates based on the information provided in the 10-K filing. The exact number is not specified in the given text, but the filing discusses Walmart's operating expenses, segment net sales, and operating income, which are related to the company's performance and employment. The text does not provide the exact number of associates.
 
-[1] Walmart Inc. (WMT) 10-K 2026-03-13, mda, WMT-2026-03-13-mda-008
-    "Walmart U.S. comparable sales increased 4.3% and 4.8% in fiscal 2026 and 2025, respectively."
-[2] Walmart Inc. (WMT) 10-K 2026-03-13, mda, WMT-2026-03-13-mda-027
-    "Net sales for the Walmart U.S. segment increased $20.6 billion or 4.4% and $20.6 billion or 4.7% for fiscal 2026 and 2025, respectively, when compared to the previous fiscal year."
 
-grounded=True | tools: search_filings | qwen2.5:3b, 3 LLM calls, 60.3s
+grounded=False faithful=True | tools: search_filings | qwen2.5:3b, 3 LLM calls, 77.2s

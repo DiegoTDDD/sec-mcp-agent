@@ -1,6 +1,19 @@
 Q: Card card_0003 made fuel purchases in Curitiba at 2026-03-01T10:00:00, 10:00:20, 10:00:41 and 10:01:02, and now another of R$ 3.50 at 2026-03-01T10:01:25. Score the latest one, using the earlier times as the card's history.
 
-The transaction was scored as follows: The transaction amount is 3.50 R$, the card ID is card_0003, the category is fuel, and the city is Curitiba. The previous timestamps are 2026-03-01T10:00:20, 2026-03-01T10:00:41, and 2026-03-01T10:01:02.
+0.180166
 
+[rejected] category_electronics: chunk_id was not returned by any tool
+[rejected] category_entertainment: chunk_id was not returned by any tool
+[rejected] category_fuel: chunk_id was not returned by any tool
+[rejected] amount: chunk_id was not returned by any tool
+[rejected] hour_of_day: chunk_id was not returned by any tool
+[rejected] tx_count_last_5min: chunk_id was not returned by any tool
+[rejected] time_since_last_tx: chunk_id was not returned by any tool
+[rejected] home_city: chunk_id was not returned by any tool
+[rejected] category_travel: chunk_id was not returned by any tool
+[rejected] category_groceries: chunk_id was not returned by any tool
+[rejected] category_pharmacy: chunk_id was not returned by any tool
+[rejected] category_restaurant: chunk_id was not returned by any tool
+[fraud model] p=0.180 flagged=False threshold=0.563; amount=3.5 (+7.93), category_entertainment=0 (-7.35), distance_km_from_home=0 (-1.50)
 
-grounded=True | tools: score_transaction (error) | qwen2.5:3b, 3 LLM calls, 39.2s
+grounded=False faithful=True | tools: score_transaction | qwen2.5:3b, 4 LLM calls, 115.1s

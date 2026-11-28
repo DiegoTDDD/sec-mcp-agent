@@ -4,5 +4,6 @@ The increase in AWS operating income in 2025, compared to the prior year, is pri
 
 [1] Amazon Com Inc (AMZN) 10-K 2026-02-06, mda, AMZN-2026-02-06-mda-031
     "Costs to operate our AWS segment are primarily classified as “Technology and infrastructure” as we leverage a shared infrastructure that supports both our internal technology requirements and external sales to AWS customers."
+[unverified] numbers in the answer found in no source: 341
 
-grounded=True | tools: search_filings | qwen2.5:3b, 3 LLM calls, 73.4s
+grounded=True faithful=False | tools: search_filings | qwen2.5:3b, 3 LLM calls, 110.1s
