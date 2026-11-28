@@ -3,4 +3,4 @@
 - [x] T2 faithfulness.py; agent, schema and CLI
 - [x] T3 eval scoring, summary, results.md, README table
 - [x] T4 eval/history/run7; ADR 0006; README
-- [ ] T5 Run 8 (workflow_dispatch) and check its faithfulness results for false alarms
+- [x] T5 Run 8 (46080507705): 21 of 22 faithful; the one flag (f15) is a true number cited to the wrong passage, not a false alarm
