@@ -57,7 +57,7 @@ The demo is drawn from two answers recorded in eval run 6
 ([`scripts/render_demo.py`](scripts/render_demo.py); [MP4](docs/demo.mp4)).
 
 <!-- LATEST:START -->
-Latest eval run [46080507705](https://github.com/DiegoTDDD/sec-mcp-agent/actions/runs/46080507705) (2026-11-28, commit [499ca2e](https://github.com/DiegoTDDD/sec-mcp-agent/commit/499ca2e65ab976ba389ee3c88f51adde0508f7e6)): qwen2.5:3b through Ollama on a CPU-only GitHub runner, temperature 0, 22 questions ([`eval/results.md`](eval/results.md), one transcript per question). The weekly eval run writes this table ([`scripts/readme_eval.py`](scripts/readme_eval.py)).
+Latest eval run [46492909562](https://github.com/DiegoTDDD/sec-mcp-agent/actions/runs/46492909562) (2026-11-30, commit [74b34c3](https://github.com/DiegoTDDD/sec-mcp-agent/commit/74b34c3bbfb4873ca5da934a2560a7e2d9a3a595)): qwen2.5:3b through Ollama on a CPU-only GitHub runner, temperature 0, 22 questions ([`eval/results.md`](eval/results.md), one transcript per question). The weekly eval run writes this table ([`scripts/readme_eval.py`](scripts/readme_eval.py)).
 
 | Metric | Value |
 | --- | --- |
@@ -66,10 +66,10 @@ Latest eval run [46080507705](https://github.com/DiegoTDDD/sec-mcp-agent/actions
 | Citation precision (citations on the company asked about) | 100% |
 | Out-of-scope companies answered without citing anything | 2 of 2 |
 | Fraud questions scored with exactly the stated transaction | 3 of 4 |
-| Quotes copied exactly by the model / selected by the verifier from the cited passage | 23 / 22 |
-| Faithful answers (every number in the answer is in a source; no fraud verdict stated against the model's) | 21 of 22 |
+| Quotes copied exactly by the model / selected by the verifier from the cited passage | 29 / 9 |
+| Faithful answers (every number in the answer is in a source; no fraud verdict stated against the model's) | 20 of 22 |
 | Did not finish (model timeout or error) | 0 |
-| Median / p90 latency per question | 137 s / 289 s |
+| Median / p90 latency per question | 109 s / 251 s |
 <!-- LATEST:END -->
 
 ### Every run: what each one exposed

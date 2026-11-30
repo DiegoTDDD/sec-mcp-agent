@@ -1,6 +1,8 @@
 Q: How many associates does Walmart employ?
 
-Walmart employs over 1 million associates based on the information provided in the 10-K filing. The exact number is not specified in the given text, but the filing discusses Walmart's operating expenses, segment net sales, and operating income, which are related to the company's performance and employment. The text does not provide the exact number of associates.
+Walmart employs approximately 1.6 million associates in the U.S. and approximately 0.5 million associates internationally, totaling approximately 2.1 million associates.
 
+[1] Walmart Inc. (WMT) 10-K 2026-03-13, business, WMT-2026-03-13-business-028
+    "Our business is focused on serving people and this is delivered by our approximately 2.1 million associates around the world with approximately 1.6 million associates in the U.S. and approximately 0.5 million associates internationally."
 
-grounded=False faithful=True | tools: search_filings | qwen2.5:3b, 3 LLM calls, 77.2s
+grounded=True faithful=True | tools: search_filings | qwen2.5:3b, 4 LLM calls, 95.0s
