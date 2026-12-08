@@ -57,19 +57,19 @@ The demo is drawn from two answers recorded in eval run 6
 ([`scripts/render_demo.py`](scripts/render_demo.py); [MP4](docs/demo.mp4)).
 
 <!-- LATEST:START -->
-Latest eval run [46492909562](https://github.com/DiegoTDDD/sec-mcp-agent/actions/runs/46492909562) (2026-11-30, commit [74b34c3](https://github.com/DiegoTDDD/sec-mcp-agent/commit/74b34c3bbfb4873ca5da934a2560a7e2d9a3a595)): qwen2.5:3b through Ollama on a CPU-only GitHub runner, temperature 0, 22 questions ([`eval/results.md`](eval/results.md), one transcript per question). The weekly eval run writes this table ([`scripts/readme_eval.py`](scripts/readme_eval.py)).
+Latest eval run [48093379514](https://github.com/DiegoTDDD/sec-mcp-agent/actions/runs/48093379514) (2026-12-08, commit [00fc10f](https://github.com/DiegoTDDD/sec-mcp-agent/commit/00fc10f6ab3351e6a0f23be20c33a2784687cc60)): qwen2.5:3b through Ollama on a CPU-only GitHub runner, temperature 0, 22 questions ([`eval/results.md`](eval/results.md), one transcript per question). The weekly eval run writes this table ([`scripts/readme_eval.py`](scripts/readme_eval.py)).
 
 | Metric | Value |
 | --- | --- |
-| **Questions passed** | **17 of 22** |
-| Filings questions passed (right company, every citation verified, expected evidence cited) | 12 of 16 (75%) |
+| **Questions passed** | **14 of 22** |
+| Filings questions passed (right company, every citation verified, expected evidence cited) | 10 of 16 (62%) |
 | Citation precision (citations on the company asked about) | 100% |
-| Out-of-scope companies answered without citing anything | 2 of 2 |
+| Out-of-scope companies answered without citing anything | 1 of 2 |
 | Fraud questions scored with exactly the stated transaction | 3 of 4 |
-| Quotes copied exactly by the model / selected by the verifier from the cited passage | 29 / 9 |
+| Quotes copied exactly by the model / selected by the verifier from the cited passage | 19 / 8 |
 | Faithful answers (every number in the answer is in a source; no fraud verdict stated against the model's) | 20 of 22 |
 | Did not finish (model timeout or error) | 0 |
-| Median / p90 latency per question | 109 s / 251 s |
+| Median / p90 latency per question | 139 s / 220 s |
 <!-- LATEST:END -->
 
 ### Every run: what each one exposed

@@ -6,4 +6,4 @@ The increase in AWS operating income in 2025, compared to the prior year, is pri
     "Costs to operate our AWS segment are primarily classified as “Technology and infrastructure” as we leverage a shared infrastructure that supports both our internal technology requirements and external sales to AWS customers."
 [unverified] numbers in the answer found in no source: 341
 
-grounded=True faithful=False | tools: search_filings | qwen2.5:3b, 3 LLM calls, 80.9s
+grounded=True faithful=False | tools: search_filings | qwen2.5:3b, 3 LLM calls, 131.6s
