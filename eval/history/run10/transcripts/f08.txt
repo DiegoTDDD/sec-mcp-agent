@@ -1,0 +1,10 @@
+Q: How many associates does Walmart employ?
+
+Walmart employs approximately 2.1 million associates worldwide, with approximately 1.6 million in the U.S.
+
+[1] Walmart Inc. (WMT) 10-K 2026-03-13, business, WMT-2026-03-13-business-028
+    "As Walmart grows, the way we attract, develop and reward talent – and design how work gets done – evolves alongside our business. Our business is focused on serving people and this is delivered by our approximately 2.1 million associates around the world with approximately 1.6 million associates in the U.S. and approximately 0.5 million associates internationally."
+[2] Walmart Inc. (WMT) 10-K 2026-03-13, business, WMT-2026-03-13-business-032
+    "Associate Experience and Engagement. Our efforts focus on supporting associate well-being, listening and a culture of belonging. We prioritize the financial, physical and mental well-being of our associates by offering competitive wages and a broad range of benefits designed to meet the diverse needs of our global workforce and their eligible dependents. In the U.S., these benefits include a 401(k) match, Associate Stock Purchase Plan match, associate discounts, predictable scheduling practices, paid time off, life insurance, medical coverage (for most plans, this includes no-cost virtual care and no-cost centers of excellence program for certain complex conditions), behavioral health services, family building benefits, maternity leave and paid parental leave for full-time associates."
+
+grounded=True faithful=True | tools: search_filings, search_filings | qwen2.5:3b, 5 LLM calls, 220.2s

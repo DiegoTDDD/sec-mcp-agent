@@ -187,6 +187,21 @@ async def test_invalid_json_gets_one_retry_then_falls_back_to_text(servers):
     assert "not valid JSON" in llm.calls[-1]["messages"][-1]["content"]
 
 
+async def test_cut_off_json_twice_is_salvaged_and_its_citations_checked(servers):
+    def cut(m):
+        cid = first_chunk_id(m)
+        return ChatReply(
+            content='{"answer": "Apple says tariffs raise costs.", "citations": [{"chunk_id": "'
+            + cid
+            + '", "quote": "Tariffs'
+        )
+
+    llm = ScriptedChat([search("tariffs", ticker="AAPL"), ChatReply(content="done"), cut, cut])
+    answer = await Agent(servers, llm).ask("q")
+    assert answer.answer == "Apple says tariffs raise costs."
+    assert answer.grounded and len(answer.citations) == 1
+
+
 async def test_invented_chunk_id_gets_one_repair_round(servers):
     llm = ScriptedChat([
         search("tariffs", ticker="AAPL"),

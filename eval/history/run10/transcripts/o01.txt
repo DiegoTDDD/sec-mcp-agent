@@ -1,0 +1,7 @@
+Q: What does Toyota list as the main risk factors in its latest 10-K?
+
+The filings available do not cover Toyota Motor Corporation (TM).
+
+[rejected] TM is not in the index. Companies: AAPL (Apple Inc.), AMZN (Amazon Com Inc), BA (Boeing Co), BAC (Bank Of America Corp /De/), CVX (Chevron Corp), GOOGL (Alphabet Inc.), GS (Goldman Sachs Group Inc), JNJ (Johnson & Johnson), JPM (Jpmorgan Chase & Co), KO (Coca Cola Co), META (Meta Platforms, Inc.), MSFT (Microsoft Corp), NFLX (Netflix Inc), NVDA (Nvidia Corp), PFE (Pfizer Inc), TSLA (Tesla, Inc.), UNH (Unitedhealth Group Inc), V (Visa Inc.), WMT (Walmart Inc.), XOM (Exxon Mobil Corp): chunk_id was not returned by any tool
+
+grounded=False faithful=True | tools: search_filings (error) | qwen2.5:3b, 5 LLM calls, 124.1s

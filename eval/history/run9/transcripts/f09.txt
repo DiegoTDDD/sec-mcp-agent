@@ -1,0 +1,8 @@
+Q: Who does Netflix say it competes with for members' entertainment time?
+
+{"chunk_id": "NFLX-2026-01-23-risk_factors-008", "quote": "In addition, new technological developments, including the development and use of generative AI, are rapidly evolving. If our competitors gain an advantage by using such technologies more effectively to satisfy consumer demand, our ability to compete successfully and our results of operations could be adversely impacted."}
+
+[1] Netflix Inc (NFLX) 10-K 2026-01-23, risk_factors, NFLX-2026-01-23-risk_factors-008
+    "In addition, new technological developments, including the development and use of generative AI, are rapidly evolving. If our competitors gain an advantage by using such technologies more effectively to satisfy consumer demand, our ability to compete successfully and our results of operations could be adversely impacted."
+
+grounded=True faithful=True | tools: search_filings | qwen2.5:3b, 3 LLM calls, 67.0s

@@ -1,0 +1,12 @@
+Q: What risks does Tesla describe about ramping up vehicle production?
+
+Tesla describes risks related to ramping up vehicle production, including the use of parts sourced from thousands of suppliers globally, the need to qualify multiple suppliers for certain key components to minimize production risks, and the maintenance of safety stock and die banks for key parts and assemblies. Additionally, Tesla faces risks associated with the manufacturing of multiple different consumer vehicles and the integration of used vehicle trade-ins.
+
+[1] Tesla, Inc. (TSLA) 10-K 2026-01-29, business, TSLA-2026-01-29-business-002
+    "We currently manufacture five different consumer vehicles – the Model 3, Y, S, X and Cybertruck."
+[2] Tesla, Inc. (TSLA) 10-K 2026-01-29, business, TSLA-2026-01-29-business-014
+    "Our used vehicle business supports new vehicle sales by integrating the trade-in of a customer’s existing Tesla or non-Tesla vehicle with the sale of a new Tesla vehicle."
+[3] Tesla, Inc. (TSLA) 10-K 2026-01-29, business, TSLA-2026-01-29-business-022
+    "Certain components purchased from these suppliers are shared or are similar across many product lines, allowing us to take advantage of pricing efficiencies through economies of scale."
+
+grounded=True faithful=True | tools: search_filings | qwen2.5:3b, 4 LLM calls, 130.6s

@@ -1,0 +1,6 @@
+Q: What does Chevron say about the volatility of crude oil prices?
+
+Chevron Corp (CVX) states in its filings that it is primarily in a commodities business that has a history of price volatility. The most significant factor that affects the company’s results of operations are the prices of crude oil, natural gas, and natural gas liquids, which can be influenced by various factors including general economic conditions, industry production and inventory levels, technology advancements, geopolitical risks, and governmental regulations. The company evaluates the risk of changing commodity prices as a core part of its business planning process. Extended periods of low prices or demand for crude oil, natural gas, and natural gas liquids have a material adverse impact on the company’s results of operations, financial condition, and liquidity.
+
+
+grounded=False faithful=True | tools: search_filings | qwen2.5:3b, 4 LLM calls, 200.6s

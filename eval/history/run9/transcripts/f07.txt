@@ -1,0 +1,16 @@
+Q: How does Coca-Cola describe its operating segments?
+
+Coca-Cola Co (KO) describes its operating segments based on geographic responsibility, which is consistent with the way management runs the business. The company's geographic operating segments are subdivided into smaller geographic regions, which are reporting units. The operating segments include North America, EMEA (Eurasia and Middle East), Latin America, Asia Pacific, and Bottling Investments. The company's geographic operating segments are further subdivided into specific units such as Brazil, Argentina, Mexico, India, and Japan. The operating segments report growth in unit case volume in various categories such as Trademark Coca-Cola, sparkling flavors, water, sports, coffee and tea, juice, value-added dairy and plant-based beverages, and energy drinks. The company also mentions that unit case volume for Bottling Investments decreased 8%, primarily reflecting the impact of refranchising its bottling operations in the Philippines, Bangladesh, and certain territories in India.
+
+[1] Coca Cola Co (KO) 10-K 2026-02-20, mda, KO-2026-02-20-mda-053
+    "In Latin America, unit case volume was even, which included 1% growth in both water, sports, coffee and tea, and juice, value-added dairy and plant-based beverages as well as growth in energy drinks, offset by a 1% decline in Trademark Coca-Cola and a 2% decline in sparkling flavors."
+[2] Coca Cola Co (KO) 10-K 2026-02-20, mda, KO-2026-02-20-mda-052
+    "Geographic operating segment data reflects unit case volume growth for all bottlers, both consolidated and unconsolidated, and distributors in the applicable geographic areas."
+[3] Coca Cola Co (KO) 10-K 2026-02-20, mda, KO-2026-02-20-mda-054
+    "Unit case volume in North America decreased 1%, which included a 1% decline in Trademark Coca-Cola, a 2% decline in juice, value-added dairy and plant-based beverages and a 1% decline in sparkling flavors, partially offset by growth in energy drinks."
+[4] Coca Cola Co (KO) 10-K 2026-02-20, mda, KO-2026-02-20-mda-024
+    "Our geographic operating segments are generally subdivided into smaller geographic regions, which are reporting units."
+[5] Coca Cola Co (KO) 10-K 2026-02-20, mda, KO-2026-02-20-mda-001
+    "We own or license and market numerous beverage brands, which we group into the following categories: Trademark Coca-Cola; sparkling flavors; water, sports, coffee and tea; juice, value-added dairy and plant-based beverages; and emerging beverages."
+
+grounded=True faithful=True | tools: search_filings | qwen2.5:3b, 3 LLM calls, 129.9s

@@ -269,7 +269,12 @@ class _Run:
             try:
                 draft = unwrap(AnswerDraft.model_validate_json(reply.content))
             except ValidationError:
-                return AnswerDraft(answer=reply.content.strip() or "No answer.", citations=[])
+                # Eval runs 9 and 10, f10: a long answer with quotes hit the reply cap twice and
+                # the cut-off JSON was shown raw, with no citations. Salvage keeps the answer text
+                # and the chunk_ids it names; check() still verifies every id.
+                raw = AnswerDraft(answer=reply.content.strip() or "No answer.", citations=[])
+                salvaged = salvage(raw)
+                return salvaged if salvaged.answer.strip() else raw
         if not draft.answer.strip():
             # The model put only citations in the answer field: ask for the prose once.
             retry = [
