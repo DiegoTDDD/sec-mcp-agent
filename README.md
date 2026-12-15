@@ -57,19 +57,19 @@ The demo is drawn from two answers recorded in eval run 6
 ([`scripts/render_demo.py`](scripts/render_demo.py); [MP4](docs/demo.mp4)).
 
 <!-- LATEST:START -->
-Latest eval run [48093379514](https://github.com/DiegoTDDD/sec-mcp-agent/actions/runs/48093379514) (2026-12-08, commit [00fc10f](https://github.com/DiegoTDDD/sec-mcp-agent/commit/00fc10f6ab3351e6a0f23be20c33a2784687cc60)): qwen2.5:3b through Ollama on a CPU-only GitHub runner, temperature 0, 22 questions ([`eval/results.md`](eval/results.md), one transcript per question). The weekly eval run writes this table ([`scripts/readme_eval.py`](scripts/readme_eval.py)).
+Latest eval run [49440772072](https://github.com/DiegoTDDD/sec-mcp-agent/actions/runs/49440772072) (2026-12-15, commit [ad68b1e](https://github.com/DiegoTDDD/sec-mcp-agent/commit/ad68b1e6e7c0544c1ac5bfb64ce519a7afa8b925)): qwen2.5:3b through Ollama on a CPU-only GitHub runner, temperature 0, 22 questions ([`eval/results.md`](eval/results.md), one transcript per question). The weekly eval run writes this table ([`scripts/readme_eval.py`](scripts/readme_eval.py)).
 
 | Metric | Value |
 | --- | --- |
-| **Questions passed** | **14 of 22** |
-| Filings questions passed (right company, every citation verified, expected evidence cited) | 10 of 16 (62%) |
+| **Questions passed** | **20 of 22** |
+| Filings questions passed (right company, every citation verified, expected evidence cited) | 15 of 16 (94%) |
 | Citation precision (citations on the company asked about) | 100% |
-| Out-of-scope companies answered without citing anything | 1 of 2 |
+| Out-of-scope companies answered without citing anything | 2 of 2 |
 | Fraud questions scored with exactly the stated transaction | 3 of 4 |
-| Quotes copied exactly by the model / selected by the verifier from the cited passage | 19 / 8 |
-| Faithful answers (every number in the answer is in a source; no fraud verdict stated against the model's) | 20 of 22 |
+| Quotes copied exactly by the model / selected by the verifier from the cited passage | 29 / 21 |
+| Faithful answers (every number in the answer is in a source; no fraud verdict stated against the model's) | 21 of 22 |
 | Did not finish (model timeout or error) | 0 |
-| Median / p90 latency per question | 139 s / 220 s |
+| Median / p90 latency per question | 105 s / 241 s |
 <!-- LATEST:END -->
 
 ### Every run: what each one exposed
