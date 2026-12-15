@@ -14,13 +14,13 @@ jobs:
         with:
           python-version: "3.11"
           cache: pip
-      - run: pip install -r requirements.txt pytest==9.2.0 anyio==4.16.0 ruff==0.17.5 mypy==2.3.1
+      - run: pip install -r requirements.txt pytest==9.2.0 anyio==4.16.0 ruff==0.17.5 mypy==2.3.1 pytest-cov==7.1.0
       - name: Lint
         run: ruff check . && ruff format --check .
       - name: Type check
         run: mypy
       - name: Tests (MCP servers through a real MCP client, agent with a scripted model)
-        run: pytest -q -p anyio
+        run: pytest -q -p anyio --cov --cov-report=term
       - name: Servers start over stdio
         run: |
           python - <<'PY'

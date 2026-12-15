@@ -27,6 +27,14 @@ include = ["sec_mcp_agent*"]
 testpaths = ["tests"]
 pythonpath = [".", "tests"]
 
+[tool.coverage.run]
+source = ["."]
+branch = true
+omit = ["tests/*", "*/tests/*", ".github/*", "scripts/*"]
+
+[tool.coverage.report]
+skip_covered = true
+
 [tool.mypy]
 python_version = "3.11"
 files = ["sec_mcp_agent", "scripts"]
