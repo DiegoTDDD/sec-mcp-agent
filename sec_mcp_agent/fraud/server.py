@@ -67,13 +67,16 @@ def build_server(model: FraudModel) -> MCPServer:
         # Flat arguments: the first eval run showed a 3B model copying a nested object's
         # JSON schema into the call instead of filling it in.
         try:
-            transaction = Transaction(
-                card_id=card_id,
-                amount=amount,
-                category=category.strip().lower(),
-                city=canonical_city(city),
-                timestamp=timestamp,
-                previous_timestamps=split_times(previous_timestamps),
+            # model_validate parses the ISO strings into datetimes, as the field types say.
+            transaction = Transaction.model_validate(
+                {
+                    "card_id": card_id,
+                    "amount": amount,
+                    "category": category.strip().lower(),
+                    "city": canonical_city(city),
+                    "timestamp": timestamp,
+                    "previous_timestamps": split_times(previous_timestamps),
+                }
             )
             return model.score(transaction)
         except (ValueError, ValidationError) as exc:

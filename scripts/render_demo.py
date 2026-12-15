@@ -74,7 +74,7 @@ class Screen:
     def __init__(self) -> None:
         self.font = ImageFont.truetype(FONT, SIZE)
         box = self.font.getbbox("M")
-        self.cw, self.ch = box[2] - box[0], int(SIZE * 1.45)
+        self.cw, self.ch = int(box[2] - box[0]), int(SIZE * 1.45)
         self.w, self.h = COLS * self.cw + 2 * PAD, ROWS * self.ch + 2 * PAD
         self.frames: list[tuple[Image.Image, int]] = []
 
