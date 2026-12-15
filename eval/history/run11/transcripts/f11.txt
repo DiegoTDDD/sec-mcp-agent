@@ -1,0 +1,14 @@
+Q: What risks does Microsoft describe related to artificial intelligence?
+
+Microsoft Corp describes risks related to artificial intelligence in their filings. These risks include the possibility of competitors with a vertically-integrated model, which could offer security and performance benefits. Additionally, they mention vulnerabilities in their products and services that could be exploited by attackers, potentially with the assistance of artificial intelligence. They also highlight the risk of cyberattacks and security vulnerabilities, which could lead to reduced revenue, increased costs, liability claims, or harm to their reputation or competitive position. Furthermore, they discuss the risk of inadequacy in account security practices, which could result in unauthorized access to user accounts. Finally, they mention the risk of legal or regulatory challenges due to the complexity of their systems and potential defects in design, manufacture, or associated software.
+
+[1] Microsoft Corp (MSFT) 10-K 2026-07-29, risk_factors, MSFT-2026-07-29-risk_factors-003
+    "They may also be able to claim security and performance benefits from their vertically-integrated offer."
+[2] Microsoft Corp (MSFT) 10-K 2026-07-29, risk_factors, MSFT-2026-07-29-risk_factors-020
+    "Cyberattacks and security vulnerabilities could lead to reduced revenue, increased costs, liability claims, or harm to our reputation or competitive position."
+[3] Microsoft Corp (MSFT) 10-K 2026-07-29, risk_factors, MSFT-2026-07-29-risk_factors-023
+    "Cyber incidents and attacks, individually or in the aggregate, could adversely affect our financial condition, results of operations, competitive position, and reputation, or expose us to legal or regulatory risk."
+[4] Microsoft Corp (MSFT) 10-K 2026-07-29, risk_factors, MSFT-2026-07-29-risk_factors-058
+    "Failure to prevent, detect, or address defects in design, manufacture, or associated software could adversely affect our business and results of operations."
+
+grounded=True faithful=True | tools: search_filings | qwen2.5:3b, 4 LLM calls, 236.9s
