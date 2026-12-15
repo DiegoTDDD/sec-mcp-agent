@@ -14,7 +14,7 @@ jobs:
         with:
           python-version: "3.11"
           cache: pip
-      - run: pip install -r requirements.txt pytest==9.2.0 anyio==4.16.0 ruff==0.17.5
+      - run: pip install -r requirements.txt pytest==9.2.0 anyio==4.16.0 ruff==0.17.5 mypy==2.3.1
       - name: Lint
         run: ruff check . && ruff format --check .
       - name: Type check
